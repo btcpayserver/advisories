@@ -1,0 +1,52 @@
+{
+  "advisories": [
+    {
+      "id": "EXAMPLE-CORE",
+      "identifier": "BTCPayServer",
+      "affectedVersions": ">=9000.0.0 && <9000.0.2",
+      "fixedVersion": "9000.0.2",
+      "severity": "critical",
+      "title": "Fictional core advisory",
+      "summary": "Example only. Update the affected core release.",
+      "publishedAt": "2026-11-18T09:00:00Z"
+    },
+    {
+      "id": "EXAMPLE-PLUGIN",
+      "identifier": "BTCPayServer.Plugins.Example",
+      "affectedVersions": ">=1.1.0 && <1.2.0",
+      "fixedVersion": "1.2.0",
+      "severity": "high",
+      "title": "Fictional plugin advisory",
+      "summary": "Example only. Update the affected plugin.",
+      "url": "https://example.invalid/advisory",
+      "publishedAt": "2026-11-18T09:00:00Z"
+    }
+  ],
+  "conditionalAdvisories": [
+    {
+      "id": "EXAMPLE-COMBINED",
+      "identifier": "BTCPayServer.Plugins.Example",
+      "affectedVersions": ">=1.2.0 && <1.3.0",
+      "dependencies": [
+        {
+          "identifier": "BTCPayServer.Plugins.ExampleDependency",
+          "condition": ">=3.0.0 && <3.1.0"
+        },
+        {
+          "identifier": "BTCPayServer",
+          "condition": ">=2.4.7 && <3.0.0"
+        },
+        {
+          "identifier": "BTCPayServer.Plugins.ExampleCompatibility",
+          "condition": "!"
+        }
+      ],
+      "fixedVersion": "1.3.0",
+      "severity": "high",
+      "title": "Fictional interaction between two plugins",
+      "summary": "Example only. This interaction requires the affected dependency and core versions, and the absence of the compatibility plugin.",
+      "publishedAt": "2026-11-18T09:00:00Z",
+      "updatedAt": "2026-11-18T09:30:00Z"
+    }
+  ]
+}
